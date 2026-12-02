@@ -1,0 +1,9 @@
+node_modules
+.history
+dist
+.DS_Store
+.env
+.env.local
+
+# original, uncompressed screenshots/videos (compressed copies live in src/assets & public)
+raw-media/

@@ -1,0 +1,279 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import emailjs from '@emailjs/browser';
+import {
+  TbMail,
+  TbPhone,
+  TbBrandWhatsapp,
+  TbBrandLinkedin,
+  TbBrandGithub,
+  TbMapPin,
+  TbDownload,
+} from 'react-icons/tb';
+import { styles } from '../styles';
+import { SectionWrapper } from '../hoc';
+import { slideIn } from '../utils/motion';
+import { send, sendHover } from '../assets';
+import { personal } from '../constants';
+
+/*
+ * Optional EmailJS setup — create a .env file with:
+ *   VITE_EMAILJS_SERVICE_ID=...
+ *   VITE_EMAILJS_TEMPLATE_ID=...
+ *   VITE_EMAILJS_PUBLIC_KEY=...
+ * Without these, the form opens the visitor's email app pre-filled instead.
+ */
+const EMAILJS = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+};
+const emailjsReady = Boolean(
+  EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey
+);
+
+const contactItems = [
+  {
+    icon: TbMail,
+    label: 'Email',
+    value: personal.email,
+    href: `mailto:${personal.email}`,
+  },
+  {
+    icon: TbPhone,
+    label: 'Phone',
+    value: personal.phone,
+    href: personal.phoneHref,
+  },
+  {
+    icon: TbBrandWhatsapp,
+    label: 'WhatsApp',
+    value: 'Message me',
+    href: personal.whatsapp,
+  },
+  {
+    icon: TbBrandLinkedin,
+    label: 'LinkedIn',
+    value: 'in/usman5566',
+    href: personal.linkedin,
+  },
+  {
+    icon: TbBrandGithub,
+    label: 'GitHub',
+    value: 'osmankhan5566',
+    href: personal.github,
+  },
+  {
+    icon: TbMapPin,
+    label: 'Location',
+    value: `${personal.location} · Open to remote`,
+  },
+];
+
+const inputClass = `bg-eerieBlack py-4 px-6 placeholder:text-taupe text-timberWolf
+  rounded-lg outline-none border border-transparent focus:border-white/20 font-medium`;
+
+const Contact = () => {
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null);
+  const [hover, setHover] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.message) {
+      setStatus({ ok: false, text: 'Please fill in all fields.' });
+      return;
+    }
+
+    if (!emailjsReady) {
+      const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
+      const body = encodeURIComponent(
+        `${form.message}\n\n— ${form.name} (${form.email})`
+      );
+      window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    setLoading(true);
+    setStatus(null);
+    try {
+      await emailjs.send(
+        EMAILJS.serviceId,
+        EMAILJS.templateId,
+        {
+          from_name: form.name,
+          to_name: personal.shortName,
+          from_email: form.email,
+          to_email: personal.email,
+          message: form.message,
+        },
+        EMAILJS.publicKey
+      );
+      setStatus({
+        ok: true,
+        text: 'Thank you! I will get back to you as soon as possible.',
+      });
+      setForm({ name: '', email: '', message: '' });
+    } catch (error) {
+      console.error(error);
+      setStatus({
+        ok: false,
+        text: `Something went wrong. Please email me directly at ${personal.email}.`,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="-mt-[8rem] xl:flex-row flex-col flex gap-8 overflow-hidden">
+      <motion.div
+        variants={slideIn('left', 'tween', 0.2, 1)}
+        className="flex-1 bg-jet p-8 rounded-2xl">
+        <p className={styles.sectionSubText}>Get in touch</p>
+        <h3 className={styles.sectionHeadTextLight}>Contact.</h3>
+        <p className="mt-3 font-poppins text-[15px] leading-[25px] text-taupe max-w-[520px]">
+          Have a mobile app to build, an AI feature to ship or a team that needs
+          a senior React Native engineer? Send me a message.
+        </p>
+
+        <form
+          onSubmit={handleSubmit}
+          className="mt-10 flex flex-col gap-6 font-poppins">
+          <label className="flex flex-col">
+            <span className="text-timberWolf font-medium mb-4">Your Name</span>
+            <input
+              type="text"
+              name="name"
+              value={form.name}
+              onChange={handleChange}
+              placeholder="What's your name?"
+              className={inputClass}
+            />
+          </label>
+          <label className="flex flex-col">
+            <span className="text-timberWolf font-medium mb-4">Your Email</span>
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="What's your email?"
+              className={inputClass}
+            />
+          </label>
+          <label className="flex flex-col">
+            <span className="text-timberWolf font-medium mb-4">
+              Your Message
+            </span>
+            <textarea
+              rows="6"
+              name="message"
+              value={form.message}
+              onChange={handleChange}
+              placeholder="Tell me about your project or role"
+              className={`${inputClass} resize-none`}
+            />
+          </label>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              disabled={loading}
+              className="live-demo flex justify-center sm:gap-4
+              gap-3 sm:text-[20px] text-[16px] text-timberWolf
+              font-bold font-beckman items-center py-5
+              whitespace-nowrap sm:w-[150px] sm:h-[50px]
+              w-[120px] h-[45px] rounded-[10px] bg-night
+              hover:bg-battleGray hover:text-eerieBlack
+              transition duration-[0.2s] ease-in-out disabled:opacity-60"
+              onMouseOver={() => setHover(true)}
+              onMouseOut={() => setHover(false)}>
+              {loading ? 'Sending' : 'Send'}
+              <img
+                src={hover ? sendHover : send}
+                alt=""
+                className="sm:w-[26px] sm:h-[26px] w-[23px] h-[23px] object-contain"
+              />
+            </button>
+            {status && (
+              <p
+                className={`text-[14px] ${
+                  status.ok ? 'text-emerald-400' : 'text-red-400'
+                }`}>
+                {status.text}
+              </p>
+            )}
+          </div>
+        </form>
+      </motion.div>
+
+      <motion.div
+        variants={slideIn('right', 'tween', 0.2, 1)}
+        className="xl:w-[420px] bg-jet p-8 rounded-2xl flex flex-col">
+        <h4 className="font-beckman text-[26px] font-bold tracking-[1px] text-timberWolf">
+          Let&apos;s work together
+        </h4>
+        <p className="mt-2 font-poppins text-[14px] leading-[22px] text-taupe">
+          Available for full-time roles and freelance projects &mdash; mobile,
+          full-stack and AI.
+        </p>
+
+        <ul className="mt-8 flex flex-col gap-3">
+          {contactItems.map(({ icon: Icon, label, value, href }) => {
+            const inner = (
+              <>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-timberWolf">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-poppins text-[11px] uppercase tracking-[1.5px] text-taupe">
+                    {label}
+                  </span>
+                  <span className="block truncate font-poppins text-[15px] text-timberWolf">
+                    {value}
+                  </span>
+                </span>
+              </>
+            );
+            return (
+              <li key={label}>
+                {href ? (
+                  <a
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel="noreferrer"
+                    className="flex items-center gap-4 rounded-xl p-2 -m-2 transition hover:bg-white/[0.05]">
+                    {inner}
+                  </a>
+                ) : (
+                  <div className="flex items-center gap-4 p-2 -m-2">{inner}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        <a
+          href={personal.resume}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-auto pt-8">
+          <span
+            className="flex items-center justify-center gap-2 rounded-[10px] bg-timberWolf px-5 py-3.5
+            font-beckman text-[17px] font-bold tracking-[1px] text-eerieBlack transition hover:bg-white">
+            DOWNLOAD RESUME <TbDownload className="h-5 w-5" />
+          </span>
+        </a>
+      </motion.div>
+    </div>
+  );
+};
+
+export default SectionWrapper(Contact, 'contact');
