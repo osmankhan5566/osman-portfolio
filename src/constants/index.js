@@ -269,7 +269,7 @@ export const experiences = [
     chips: [
       'ayywa',
       'FitFam.ai',
-      'Netwoorking.ai',
+      'Netwoor',
       'BiziChat',
       'Propagrub',
       'iWash',
@@ -374,7 +374,7 @@ export const projects = [
   },
   {
     id: 'netwoorking',
-    name: 'Netwoorking.ai',
+    name: 'Netwoor',
     tagline: 'AI Professional Networking App',
     category: 'client',
     platforms: ['iOS', 'Android', 'Web'],
@@ -643,7 +643,7 @@ export const heroApps = [
     screens: [ayywaHero1, ayywaHero2, ayywaHero3, ayywaHero4, ayywaHero5],
   },
   {
-    name: 'Netwoorking.ai',
+    name: 'Netwoor',
     icon: netwoorkingIcon,
     screens: [
       netwoorking1,
