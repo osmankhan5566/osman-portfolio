@@ -4,6 +4,7 @@ import whiteabstract from './backgrounds/white-abstract.png';
 import worldmap from './backgrounds/world-map.png';
 
 import logo from './logo/logo.svg';
+import avatar from './personal/avatar.webp';
 
 import github from './icons/github.png';
 import close from './icons/close.png';
@@ -34,6 +35,7 @@ export {
   whiteabstract,
   worldmap,
   logo,
+  avatar,
   github,
   close,
   download,

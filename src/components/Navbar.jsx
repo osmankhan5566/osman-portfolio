@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { TbDownload } from 'react-icons/tb';
 import { styles } from '../styles';
 import { navLinks, personal } from '../constants';
-import { close, menu, logo } from '../assets';
+import { close, menu, avatar } from '../assets';
 
 const Navbar = () => {
   const [active, setActive] = useState('');
@@ -46,9 +46,12 @@ const Navbar = () => {
             window.scrollTo(0, 0);
           }}>
           <img
-            src={logo}
-            alt="Usman Khan logo"
-            className="sm:w-[44px] sm:h-[44px] w-[40px] h-[40px] object-contain"
+            src={avatar}
+            alt="Mohammad Usman Khan"
+            width={44}
+            height={44}
+            className="sm:w-[44px] sm:h-[44px] w-[40px] h-[40px] rounded-full object-cover
+            ring-2 ring-eerieBlack/80 ring-offset-2 ring-offset-flashWhite"
           />
           <div className="leading-none">
             <p className="font-mova text-[22px] sm:text-[24px] text-eerieBlack uppercase tracking-[2px] whitespace-nowrap">
