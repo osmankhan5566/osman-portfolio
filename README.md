@@ -2,7 +2,7 @@
 
 Personal portfolio of **Mohammad Usman Khan**, Senior React Native Developer (Full-Stack · AI-powered mobile apps).
 
-- **Live site: [osman-portfoliovercelapp.vercel.app](https://osman-portfoliovercelapp.vercel.app)** (hosted on Vercel; every push to `main` redeploys)
+- **Live site: [osman-khan-dev.vercel.app](https://osman-khan-dev.vercel.app)** (hosted on Vercel; every push to `main` redeploys)
 - GitHub: [osmankhan5566](https://github.com/osmankhan5566)
 - LinkedIn: [usman5566](https://www.linkedin.com/in/usman5566)
 
