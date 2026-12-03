@@ -103,9 +103,9 @@ export const navLinks = [
 
 export const stats = [
   { value: '4+', label: 'Years of mobile app development' },
-  { value: '20+', label: 'iOS & Android apps built' },
-  { value: '5', label: 'AI-powered apps built' },
-  { value: '15+', label: 'Feature modules in a single product' },
+  { value: 'Live', label: 'Apps on the App Store & Google Play' },
+  { value: '0 → 1', label: 'Products built from scratch to launch' },
+  { value: 'AI', label: 'LLM features shipped in production apps' },
 ];
 
 /* icon keys map to react-icons in About.jsx */
