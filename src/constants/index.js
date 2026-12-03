@@ -102,7 +102,7 @@ export const navLinks = [
 ];
 
 export const stats = [
-  { value: '4+', label: 'Years building iOS & Android apps' },
+  { value: '4+', label: 'Years of mobile app development' },
   { value: '20+', label: 'iOS & Android apps built' },
   { value: '5', label: 'AI-powered apps built' },
   { value: '15+', label: 'Feature modules in a single product' },
