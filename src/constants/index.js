@@ -11,6 +11,8 @@ import {
   mongodb,
   firebase,
   socketio,
+  flutter,
+  dart,
 } from '../assets';
 
 /* ---- Project media ---- */
@@ -112,7 +114,7 @@ export const services = [
     title: 'Cross-Platform Mobile',
     icon: 'mobile',
     description:
-      'React Native, Expo & TypeScript apps for iOS and Android — architecture, native modules, performance and store release.',
+      'React Native (Expo, TypeScript) and Flutter (Dart) apps for iOS and Android — architecture, native modules, performance and store release.',
   },
   {
     title: 'AI-Powered Features',
@@ -137,7 +139,9 @@ export const services = [
 /* 3D skill balls (keep to ~12 — each one is a WebGL canvas) */
 export const technologies = [
   { name: 'React Native', icon: reactjs },
+  { name: 'Flutter', icon: flutter },
   { name: 'TypeScript', icon: typescript },
+  { name: 'Dart', icon: dart },
   { name: 'Expo', icon: expo },
   { name: 'JavaScript', icon: javascript },
   { name: 'Redux Toolkit', icon: redux },
@@ -152,7 +156,7 @@ export const technologies = [
 
 export const skillGroups = [
   {
-    title: 'Mobile',
+    title: 'Mobile · React Native',
     skills: [
       'React Native',
       'Expo',
@@ -165,8 +169,15 @@ export const skillGroups = [
       'Expo Config Plugins',
       'Native Modules (Swift, Java/Kotlin)',
       'i18n & RTL',
+    ],
+  },
+  {
+    title: 'Mobile · Flutter',
+    skills: [
       'Flutter',
       'Dart',
+      'Material & Cupertino widgets',
+      'iOS & Android from one codebase',
     ],
   },
   {

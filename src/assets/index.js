@@ -28,6 +28,8 @@ import nestjs from './tech/nestjs.png';
 import mongodb from './tech/mongodb.png';
 import firebase from './tech/firebase.png';
 import socketio from './tech/socketio.png';
+import flutter from './tech/flutter.png';
+import dart from './tech/dart.png';
 
 export {
   bwmap,
@@ -57,4 +59,6 @@ export {
   mongodb,
   firebase,
   socketio,
+  flutter,
+  dart,
 };
