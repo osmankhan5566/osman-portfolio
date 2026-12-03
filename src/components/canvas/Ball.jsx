@@ -35,9 +35,16 @@ const Ball = (props) => {
   );
 };
 
-const BallCanvas = ({ icon }) => {
+/*
+ * `active` = false freezes the render loop (the last frame stays on screen),
+ * so off-screen balls cost nothing.
+ */
+const BallCanvas = ({ icon, active = true }) => {
   return (
-    <Canvas frameloop="always" gl={{ preserveDrawingBuffer: true }}>
+    <Canvas
+      frameloop={active ? 'always' : 'never'}
+      dpr={[1, 1.5]}
+      gl={{ powerPreference: 'low-power', antialias: true }}>
       <Suspense fallback={<Loader />}>
         <OrbitControls enableZoom={false} position0={0} />
         <Ball imgUrl={icon} />

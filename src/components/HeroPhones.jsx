@@ -1,13 +1,17 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { PhoneFrame } from './PhoneFrame';
 import { heroApps } from '../constants';
 
 /* One phone that crossfades through an app's real screens. */
 const CyclingPhone = ({ app, delay, interval = 3600, className }) => {
   const [index, setIndex] = useState(0);
+  // only cycle while on screen (also skips the hidden mobile/desktop copy)
+  const ref = useRef(null);
+  const visible = useInView(ref);
 
   useEffect(() => {
+    if (!visible) return undefined;
     let timer;
     // stagger the phones so they don't all change at once
     const start = setTimeout(() => {
@@ -20,9 +24,10 @@ const CyclingPhone = ({ app, delay, interval = 3600, className }) => {
       clearTimeout(start);
       clearInterval(timer);
     };
-  }, [app.screens.length, delay, interval]);
+  }, [app.screens.length, delay, interval, visible]);
 
   return (
+    <div ref={ref}>
     <PhoneFrame className={className}>
       <AnimatePresence initial={false}>
         <motion.img
@@ -37,6 +42,7 @@ const CyclingPhone = ({ app, delay, interval = 3600, className }) => {
         />
       </AnimatePresence>
     </PhoneFrame>
+    </div>
   );
 };
 

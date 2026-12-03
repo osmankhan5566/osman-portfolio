@@ -38,11 +38,11 @@ const App = () => {
             {/* soft accent glows behind the timeline */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -top-40 -left-40 h-[420px] w-[420px] rounded-full bg-accent/10 blur-[120px]"
+              className="pointer-events-none absolute -top-64 -left-64 h-[760px] w-[760px] glow-emerald"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute bottom-0 -right-40 h-[420px] w-[420px] rounded-full bg-accent2/10 blur-[120px]"
+              className="pointer-events-none absolute -bottom-40 -right-64 h-[760px] w-[760px] glow-cyan"
             />
             <Experience />
           </div>

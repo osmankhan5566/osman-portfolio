@@ -1,16 +1,17 @@
 /*
  * Shared motion & effects used across the site.
  * Everything here degrades gracefully: touch devices skip mouse effects and
- * visitors with "reduce motion" turned on get no smooth-scroll or tilt.
+ * visitors with "reduce motion" turned on get no tilt or animated scrolling.
+ * Scrolling itself stays native (fastest, most responsive).
  */
 import { useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
+  useInView,
   useScroll,
   useSpring,
 } from 'framer-motion';
-import Lenis from 'lenis';
 import { styles } from '../styles';
 import { fadeIn } from '../utils/motion';
 
@@ -29,25 +30,14 @@ export const canHover = () =>
 const EASE = [0.22, 1, 0.36, 1];
 
 /* ------------------------------------------------------------------ */
-/*  Smooth scrolling (Lenis) + in-page anchor links                    */
+/*  In-page anchor links                                               */
 /* ------------------------------------------------------------------ */
+/*
+ * Anchor links (#about, #project-ayywa…) glide to their target. Room for
+ * sticky bars comes from the target's CSS scroll-margin-top.
+ */
 export const SmoothScroll = () => {
   useEffect(() => {
-    const reduce = prefersReducedMotion();
-    let lenis = null;
-    let raf = 0;
-
-    if (!reduce) {
-      lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-      const loop = (time) => {
-        lenis.raf(time);
-        raf = requestAnimationFrame(loop);
-      };
-      raf = requestAnimationFrame(loop);
-    }
-
-    // Anchor links (#about, #project-ayywa…) scroll smoothly.
-    // Room for sticky bars comes from the target's CSS scroll-margin-top.
     const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey)
         return;
@@ -62,32 +52,14 @@ export const SmoothScroll = () => {
       let top = 0;
       for (let el = target; el; el = el.offsetParent) top += el.offsetTop;
       top -= parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      if (lenis) {
-        lenis.scrollTo(top, { duration: 1.4, force: true });
-      } else {
-        window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
-      }
+      window.scrollTo({
+        top,
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      });
       history.replaceState(null, '', `#${id}`);
     };
     document.addEventListener('click', onClick);
-
-    // Pause while a modal or the mobile menu locks the page.
-    const observer = new MutationObserver(() => {
-      if (!lenis) return;
-      if (document.body.style.overflow === 'hidden') lenis.stop();
-      else lenis.start();
-    });
-    observer.observe(document.body, {
-      attributes: true,
-      attributeFilter: ['style'],
-    });
-
-    return () => {
-      document.removeEventListener('click', onClick);
-      observer.disconnect();
-      cancelAnimationFrame(raf);
-      lenis?.destroy();
-    };
+    return () => document.removeEventListener('click', onClick);
   }, []);
 
   return null;
@@ -286,31 +258,51 @@ export const Tilt = ({ children, max = 8, className = '', perspective = 1000 }) 
   );
 };
 
-/* Feeds the cursor position to a `.spotlight` card's CSS. */
+/*
+ * Feeds the cursor position to a `.spotlight` card's CSS — at most once per
+ * animation frame, however fast the mouse events arrive.
+ */
+const spotFrames = new WeakMap();
 export const spotlightMove = (e) => {
   const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty('--x', `${e.clientX - r.left}px`);
-  el.style.setProperty('--y', `${e.clientY - r.top}px`);
+  const { clientX, clientY } = e;
+  if (spotFrames.get(el)) return;
+  spotFrames.set(
+    el,
+    requestAnimationFrame(() => {
+      spotFrames.delete(el);
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--x', `${clientX - r.left}px`);
+      el.style.setProperty('--y', `${clientY - r.top}px`);
+    })
+  );
 };
 
 /* ------------------------------------------------------------------ */
 /*  Marquee                                                            */
 /* ------------------------------------------------------------------ */
 
-/* Endless horizontal strip; content is rendered twice for a seamless loop. */
-export const Marquee = ({ children, reverse = false, duration = 40, className = '' }) => (
-  <div className={`marquee-mask overflow-hidden ${className}`}>
-    <div
-      className="marquee-track flex w-max animate-marquee"
-      style={{
-        '--marquee-duration': `${duration}s`,
-        animationDirection: reverse ? 'reverse' : 'normal',
-      }}>
-      <div className="flex shrink-0 gap-3 pr-3">{children}</div>
-      <div className="flex shrink-0 gap-3 pr-3" aria-hidden="true">
-        {children}
+/*
+ * Endless horizontal strip; content is rendered twice for a seamless loop.
+ * Pauses while off screen.
+ */
+export const Marquee = ({ children, reverse = false, duration = 40, className = '' }) => {
+  const ref = useRef(null);
+  const visible = useInView(ref, { margin: '100px 0px' });
+  return (
+    <div ref={ref} className={`marquee-mask overflow-hidden ${className}`}>
+      <div
+        className="marquee-track flex w-max animate-marquee will-change-transform"
+        style={{
+          '--marquee-duration': `${duration}s`,
+          animationDirection: reverse ? 'reverse' : 'normal',
+          animationPlayState: visible ? undefined : 'paused',
+        }}>
+        <div className="flex shrink-0 gap-3 pr-3">{children}</div>
+        <div className="flex shrink-0 gap-3 pr-3" aria-hidden="true">
+          {children}
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};

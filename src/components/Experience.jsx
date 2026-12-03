@@ -18,12 +18,11 @@ import { SectionWrapper } from '../hoc';
 import { Magnetic, SectionHeader } from './fx';
 
 const contentStyle = {
-  background: 'rgba(255, 255, 255, 0.04)',
+  background: '#1c1c1c',
   color: '#d4d4d8',
   boxShadow: '0 30px 60px -30px rgba(0, 0, 0, 0.8)',
   border: '1px solid rgba(255, 255, 255, 0.1)',
   borderRadius: '18px',
-  backdropFilter: 'blur(6px)',
 };
 const arrowStyle = { borderRight: '7px solid rgba(255, 255, 255, 0.12)' };
 const iconStyle = { background: '#141414', color: '#10b981' };

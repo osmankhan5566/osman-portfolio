@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { TbChevronLeft, TbChevronRight, TbX, TbMaximize } from 'react-icons/tb';
 
 /* Full-screen image viewer with keyboard + swipe navigation. */
@@ -104,15 +104,18 @@ export const Lightbox = ({ items, index, onClose, onChange }) => {
 export const GalleryShowcase = ({ items, onOpen, className = '' }) => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const ref = useRef(null);
+  const visible = useInView(ref); // no slideshow work while off screen
 
   useEffect(() => {
-    if (paused || items.length < 2) return undefined;
+    if (paused || !visible || items.length < 2) return undefined;
     const t = setInterval(() => setIndex((i) => (i + 1) % items.length), 3500);
     return () => clearInterval(t);
-  }, [paused, items.length]);
+  }, [paused, visible, items.length]);
 
   return (
     <div
+      ref={ref}
       className={`group relative ${className}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}>
@@ -269,15 +272,18 @@ export const BrowserFrame = ({ url, children, className = '' }) => (
 export const WebShowcase = ({ items, url, onOpen }) => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const ref = useRef(null);
+  const visible = useInView(ref); // no slideshow work while off screen
 
   useEffect(() => {
-    if (paused || items.length < 2) return undefined;
+    if (paused || !visible || items.length < 2) return undefined;
     const t = setInterval(() => setIndex((i) => (i + 1) % items.length), 4000);
     return () => clearInterval(t);
-  }, [paused, items.length]);
+  }, [paused, visible, items.length]);
 
   return (
     <div
+      ref={ref}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}>
       <div className="mb-4 flex flex-wrap gap-2">

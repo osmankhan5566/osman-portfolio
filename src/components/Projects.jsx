@@ -67,13 +67,11 @@ const ProjectCard = ({ project, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      onMouseMove={spotlightMove}
       style={{
         '--glow': `${project.accent[0]}99`,
         '--glow-ring': `${project.accent[0]}66`,
-        '--spot': `${project.accent[0]}24`,
       }}
-      className="project-card spotlight scroll-mt-[150px] rounded-[28px] bg-jet ring-1 ring-white/10 overflow-hidden">
+      className="project-card scroll-mt-[150px] rounded-[28px] bg-jet ring-1 ring-white/10 overflow-hidden">
       <div
         className={`flex flex-col ${
           reversed ? 'lg:flex-row-reverse' : 'lg:flex-row'
@@ -337,8 +335,8 @@ const ProjectSwitcher = ({ items }) => {
     <div className="sticky top-[74px] sm:top-[78px] z-[15] mt-8 flex justify-center">
       <nav
         aria-label="Jump to project"
-        className="max-w-full overflow-x-auto rounded-2xl bg-night/80 p-1.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]
-        ring-1 ring-white/10 backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        className="max-w-full overflow-x-auto rounded-2xl bg-[#181818]/95 p-1.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]
+        ring-1 ring-white/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <ul className="flex gap-1">
           {items.map((p) => {
             const on = active === p.id;

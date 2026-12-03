@@ -55,7 +55,7 @@ const Portrait = () => (
     className="relative mx-auto w-[230px] sm:w-[260px] lg:w-[280px] lg:mx-0 lg:justify-self-end">
     <div
       aria-hidden
-      className="absolute -inset-4 rounded-[36px] bg-accent-gradient opacity-35 blur-2xl animate-glow-pulse"
+      className="absolute -inset-16 glow-accent animate-glow-pulse will-change-[opacity]"
     />
     <Tilt max={9} className="relative">
       <div className="rounded-[28px] bg-accent-gradient p-[3px] shadow-card">
@@ -112,7 +112,7 @@ const About = () => {
         {stats.map((s) => (
           <div
             key={s.label}
-            className="group rounded-2xl border border-black/10 bg-white/60 px-5 py-6 backdrop-blur-sm
+            className="group rounded-2xl border border-black/10 bg-white/70 px-5 py-6
             transition duration-300 hover:-translate-y-1 hover:border-accentDark/40 hover:bg-white
             hover:shadow-[0_20px_40px_-20px_rgba(5,150,105,0.45)]">
             <p className="font-beckman text-[40px] sm:text-[48px] font-bold leading-none text-gradient-dark">

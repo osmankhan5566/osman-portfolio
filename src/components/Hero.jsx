@@ -139,8 +139,8 @@ const Hero = () => {
             className="relative hidden lg:block shrink-0 isolate">
             <div
               aria-hidden
-              className="absolute left-1/2 top-1/2 -z-10 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2
-              rounded-full bg-accent-gradient opacity-40 blur-[110px] animate-glow-pulse"
+              className="absolute left-1/2 top-1/2 -z-10 h-[640px] w-[640px] -translate-x-1/2 -translate-y-1/2
+              glow-accent animate-glow-pulse will-change-[opacity]"
             />
             <motion.div
               style={{

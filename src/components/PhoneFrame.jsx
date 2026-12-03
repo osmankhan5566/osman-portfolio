@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 
 /* A CSS-only phone shell. Children render inside the screen area. */
 export const PhoneFrame = ({ children, className = '' }) => (
@@ -67,15 +67,17 @@ export const ProjectMedia = ({ project, onOpen, className = '' }) => {
   const { screenshots = [] } = project.media || {};
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const ref = useRef(null);
+  const visible = useInView(ref); // no slideshow work while off screen
 
   useEffect(() => {
-    if (paused || screenshots.length < 2) return undefined;
+    if (paused || !visible || screenshots.length < 2) return undefined;
     const t = setInterval(
       () => setIndex((i) => (i + 1) % screenshots.length),
       3200
     );
     return () => clearInterval(t);
-  }, [paused, screenshots.length]);
+  }, [paused, visible, screenshots.length]);
 
   if (!screenshots.length) {
     return (
@@ -87,6 +89,7 @@ export const ProjectMedia = ({ project, onOpen, className = '' }) => {
 
   return (
     <div
+      ref={ref}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}>
       <button
