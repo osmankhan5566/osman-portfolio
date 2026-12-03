@@ -141,7 +141,7 @@ const Contact = () => {
         className="spotlight relative overflow-hidden rounded-[28px] bg-jet ring-1 ring-white/10 px-6 py-12 sm:px-12 sm:py-16">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-56 -right-48 h-[560px] w-[560px] glow-accent animate-glow-pulse will-change-[opacity]"
+          className="pointer-events-none absolute -top-56 -right-48 h-[560px] w-[560px] glow-accent"
         />
         <div
           aria-hidden

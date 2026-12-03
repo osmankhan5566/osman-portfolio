@@ -11,6 +11,7 @@ import {
   useInView,
   useScroll,
   useSpring,
+  useTransform,
 } from 'framer-motion';
 import { styles } from '../styles';
 import { fadeIn } from '../utils/motion';
@@ -59,7 +60,23 @@ export const SmoothScroll = () => {
       history.replaceState(null, '', `#${id}`);
     };
     document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
+
+    // While the page is scrolling, ignore the mouse: cards sliding under a
+    // still cursor would otherwise trigger hover repaints mid-scroll.
+    const root = document.documentElement;
+    let idle = 0;
+    const onScroll = () => {
+      if (!root.classList.contains('is-scrolling')) root.classList.add('is-scrolling');
+      clearTimeout(idle);
+      idle = setTimeout(() => root.classList.remove('is-scrolling'), 150);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(idle);
+    };
   }, []);
 
   return null;
@@ -77,7 +94,7 @@ export const ScrollProgress = ({ className = '' }) => {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className={`h-[3px] origin-left bg-accent-gradient ${className}`}
+      className={`h-[3px] origin-left bg-accent-gradient will-change-transform ${className}`}
     />
   );
 };
@@ -89,7 +106,8 @@ export const ScrollProgress = ({ className = '' }) => {
 /*
  * Heading whose letters slide up one by one when scrolled into view.
  * Words listed in gradientWords slide in whole, in the accent gradient.
- * Uses its own variant names so the section's stagger doesn't interfere.
+ * Driven by CSS transitions (see .reveal-char in index.css): once finished
+ * the letters are plain text again, with no lingering GPU layers.
  */
 export const RevealHeading = ({
   text,
@@ -99,36 +117,32 @@ export const RevealHeading = ({
   gradientClass = 'text-gradient',
   delay = 0,
 }) => {
-  const Tag = motion[as];
+  const Tag = as;
+  const ref = useRef(null);
+  const shown = useInView(ref, { once: true, amount: 0.5 });
   const words = text.split(' ');
-  const letter = {
-    'rh-hidden': { y: '110%', opacity: 0 },
-    'rh-show': { y: '0%', opacity: 1, transition: { duration: 0.65, ease: EASE } },
-  };
+  let n = 0; // running letter index for the stagger
 
   return (
     <Tag
-      className={className}
+      ref={ref}
       aria-label={text}
-      initial="rh-hidden"
-      whileInView="rh-show"
-      viewport={{ once: true, amount: 0.5 }}
-      variants={{
-        'rh-hidden': {},
-        'rh-show': { transition: { staggerChildren: 0.03, delayChildren: delay } },
-      }}>
+      style={{ '--reveal-delay': `${delay * 1000}ms` }}
+      className={`${className} ${shown ? 'reveal-in' : ''}`}>
       {words.map((word, wi) => (
         <span key={`${word}-${wi}`} aria-hidden="true">
           <span className="inline-block overflow-hidden whitespace-nowrap align-bottom pb-[0.14em] -mb-[0.14em]">
             {gradientWords.includes(word) ? (
-              <motion.span variants={letter} className={`inline-block ${gradientClass}`}>
+              <span
+                className={`reveal-char inline-block ${gradientClass}`}
+                style={{ '--i': n++ }}>
                 {word}
-              </motion.span>
+              </span>
             ) : (
               Array.from(word).map((ch, ci) => (
-                <motion.span key={ci} variants={letter} className="inline-block">
+                <span key={ci} className="reveal-char inline-block" style={{ '--i': n++ }}>
                   {ch}
-                </motion.span>
+                </span>
               ))
             )}
           </span>
@@ -220,14 +234,20 @@ export const Magnetic = ({ children, strength = 0.28, className = '' }) => {
 };
 
 /*
- * 3D tilt driven by the mouse. Returns spring values plus handlers so the
- * mouse can be tracked on a bigger area (e.g. the whole hero) than the
- * element that tilts.
+ * 3D tilt driven by the mouse. Returns handlers plus a `transform` value so
+ * the mouse can be tracked on a bigger area (e.g. the whole hero) than the
+ * element that tilts. At rest the transform is "none", so the element
+ * doesn't keep a GPU layer around.
  */
-export const useTilt = (max = 8) => {
+export const useTilt = (max = 8, perspective = 1000) => {
   const spring = { stiffness: 140, damping: 18, mass: 0.6 };
   const rotateX = useSpring(0, spring);
   const rotateY = useSpring(0, spring);
+  const transform = useTransform([rotateX, rotateY], ([x, y]) =>
+    Math.abs(x) < 0.05 && Math.abs(y) < 0.05
+      ? 'none'
+      : `perspective(${perspective}px) rotateX(${x}deg) rotateY(${y}deg)`
+  );
 
   const onMouseMove = (e) => {
     if (!canHover()) return;
@@ -242,16 +262,16 @@ export const useTilt = (max = 8) => {
     rotateY.set(0);
   };
 
-  return { rotateX, rotateY, onMouseMove, onMouseLeave };
+  return { transform, onMouseMove, onMouseLeave };
 };
 
 export const Tilt = ({ children, max = 8, className = '', perspective = 1000 }) => {
-  const { rotateX, rotateY, onMouseMove, onMouseLeave } = useTilt(max);
+  const { transform, onMouseMove, onMouseLeave } = useTilt(max, perspective);
   return (
     <motion.div
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      style={{ rotateX, rotateY, transformPerspective: perspective }}
+      style={{ transform }}
       className={className}>
       {children}
     </motion.div>

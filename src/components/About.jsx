@@ -55,7 +55,7 @@ const Portrait = () => (
     className="relative mx-auto w-[230px] sm:w-[260px] lg:w-[280px] lg:mx-0 lg:justify-self-end">
     <div
       aria-hidden
-      className="absolute -inset-16 glow-accent animate-glow-pulse will-change-[opacity]"
+      className="absolute -inset-16 glow-accent"
     />
     <Tilt max={9} className="relative">
       <div className="rounded-[28px] bg-accent-gradient p-[3px] shadow-card">

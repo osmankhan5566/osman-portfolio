@@ -72,6 +72,24 @@
   }
 }
 
+/* ---------- Heading letter reveal (RevealHeading) ---------- */
+.reveal-char {
+  transform: translateY(110%);
+  opacity: 0;
+}
+.reveal-in .reveal-char {
+  transform: none;
+  opacity: 1;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease;
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 30ms);
+}
+
+/* No hover effects while the page is scrolling (set from JS) */
+html.is-scrolling body {
+  pointer-events: none;
+}
+
 /* ---------- Button shine sweep ---------- */
 .btn-shine {
   position: relative;
@@ -152,6 +170,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal-char {
+    transform: none;
+    opacity: 1;
+    transition: none !important;
+  }
   .marquee-track,
   .animate-glow-pulse,
   .animate-float {
@@ -217,6 +240,7 @@
   height: 100%;
   border-radius: 4px;
   transform-origin: top;
+  will-change: transform;
   background: linear-gradient(180deg, #10b981 0%, #06b6d4 100%);
   box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
 }

@@ -24,7 +24,7 @@ const ROLES = ['React Native', 'Flutter', 'LLM features', 'Node.js backends'];
 
 const Hero = () => {
   // The phones tilt toward the mouse anywhere over the hero.
-  const tilt = useTilt(6);
+  const tilt = useTilt(6, 1200);
 
   return (
     <>
@@ -140,14 +140,9 @@ const Hero = () => {
             <div
               aria-hidden
               className="absolute left-1/2 top-1/2 -z-10 h-[640px] w-[640px] -translate-x-1/2 -translate-y-1/2
-              glow-accent animate-glow-pulse will-change-[opacity]"
+              glow-accent"
             />
-            <motion.div
-              style={{
-                rotateX: tilt.rotateX,
-                rotateY: tilt.rotateY,
-                transformPerspective: 1200,
-              }}>
+            <motion.div style={{ transform: tilt.transform }}>
               <div className="animate-float">
                 <HeroPhones />
               </div>

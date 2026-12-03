@@ -361,7 +361,7 @@ const ProjectSwitcher = ({ items }) => {
                       src={p.icon}
                       alt=""
                       className={`relative h-8 w-8 rounded-[9px] transition ${
-                        on ? 'scale-105' : 'opacity-70 grayscale-[40%]'
+                        on ? 'scale-105' : 'opacity-60'
                       }`}
                     />
                   )}
