@@ -26,10 +26,12 @@ const styles = {
     'text-eerieBlack font-black md:text-[60px] sm:text-[48px] xs:text-[40px] text-[30px] font-poppins',
   sectionHeadTextLight:
     'text-timberWolf font-black md:text-[60px] sm:text-[48px] xs:text-[40px] text-[30px] font-poppins',
+  // Section labels in the accent colour with a short leading line.
+  // sectionSubText = on light backgrounds, sectionSubTextLight = on dark ones.
   sectionSubText:
-    'sm:text-[18px] text-[16px] text-taupe uppercase tracking-wider font-semibold font-poppins',
+    "flex items-center gap-3 sm:text-[16px] text-[14px] text-accentDark uppercase tracking-[0.18em] font-semibold font-poppins before:content-[''] before:h-[2px] before:w-8 before:rounded-full before:bg-accent-gradient",
   sectionSubTextLight:
-    'sm:text-[18px] text-[16px] text-taupe uppercase tracking-wider font-semibold font-poppins',
+    "flex items-center gap-3 sm:text-[16px] text-[14px] text-accent uppercase tracking-[0.18em] font-semibold font-poppins before:content-[''] before:h-[2px] before:w-8 before:rounded-full before:bg-accent-gradient",
 };
 
 export { styles };

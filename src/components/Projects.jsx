@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   TbBrandApple,
@@ -12,9 +12,9 @@ import {
   TbLayoutDashboard,
 } from 'react-icons/tb';
 import { SectionWrapper } from '../hoc';
-import { styles } from '../styles';
 import { projects, earlierApps } from '../constants';
-import { fadeIn, textVariant } from '../utils/motion';
+import { fadeIn } from '../utils/motion';
+import { Magnetic, SectionHeader, Tilt, spotlightMove } from './fx';
 import { ProjectMedia } from './PhoneFrame';
 import {
   GalleryShowcase,
@@ -61,11 +61,19 @@ const ProjectCard = ({ project, index }) => {
 
   return (
     <motion.article
+      id={`project-${project.id}`}
+      data-project={project.id}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="rounded-[28px] bg-jet ring-1 ring-white/10 overflow-hidden">
+      onMouseMove={spotlightMove}
+      style={{
+        '--glow': `${project.accent[0]}99`,
+        '--glow-ring': `${project.accent[0]}66`,
+        '--spot': `${project.accent[0]}24`,
+      }}
+      className="project-card spotlight scroll-mt-[150px] rounded-[28px] bg-jet ring-1 ring-white/10 overflow-hidden">
       <div
         className={`flex flex-col ${
           reversed ? 'lg:flex-row-reverse' : 'lg:flex-row'
@@ -75,19 +83,27 @@ const ProjectCard = ({ project, index }) => {
           style={{
             background: `radial-gradient(70% 60% at 50% 40%, ${project.accent[0]}55 0%, transparent 70%)`,
           }}>
-          {gallery.length > 0 ? (
-            <GalleryShowcase
-              items={gallery}
-              onOpen={openMobile}
-              className="h-[478px] w-[220px] sm:h-[544px] sm:w-[250px]"
-            />
-          ) : (
-            <ProjectMedia
-              project={project}
-              onOpen={openMobile}
-              className="h-[440px] w-[216px] sm:h-[500px] sm:w-[245px]"
-            />
-          )}
+          <motion.div
+            initial={{ opacity: 0, x: reversed ? 70 : -70, rotate: reversed ? 6 : -6 }}
+            whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+            <Tilt max={7}>
+              {gallery.length > 0 ? (
+                <GalleryShowcase
+                  items={gallery}
+                  onOpen={openMobile}
+                  className="h-[478px] w-[220px] sm:h-[544px] sm:w-[250px]"
+                />
+              ) : (
+                <ProjectMedia
+                  project={project}
+                  onOpen={openMobile}
+                  className="h-[440px] w-[216px] sm:h-[500px] sm:w-[245px]"
+                />
+              )}
+            </Tilt>
+          </motion.div>
         </div>
 
         <div className="flex-1 min-w-0">
@@ -185,9 +201,10 @@ const ProjectCard = ({ project, index }) => {
           {(links.length > 0 || video) && (
             <div className="mt-7 flex flex-wrap gap-3">
               {video && (
+                <Magnetic>
                 <button
                   onClick={() => setShowVideo(true)}
-                  className="group inline-flex items-center gap-3 rounded-[12px] bg-timberWolf py-2 pl-2 pr-5 
+                  className="btn-shine group inline-flex items-center gap-3 rounded-[12px] bg-timberWolf py-2 pl-2 pr-5 
                   font-beckman text-[15px] font-bold tracking-[1px] text-eerieBlack transition hover:bg-white">
                   <span className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-eerieBlack text-timberWolf transition group-hover:scale-105">
                     <TbPlayerPlayFilled className="h-4 w-4" />
@@ -199,6 +216,7 @@ const ProjectCard = ({ project, index }) => {
                     </span>
                   )}
                 </button>
+                </Magnetic>
               )}
               {links.map(([key, url]) => {
                 const meta = LINK_META[key] || { label: key, icon: TbWorld };
@@ -290,6 +308,78 @@ const ProjectCard = ({ project, index }) => {
   );
 };
 
+/*
+ * Sticky bar with the app icons: shows which project you're looking at and
+ * jumps to any of them. Sticks under the navbar while inside Projects.
+ */
+const ProjectSwitcher = ({ items }) => {
+  const [active, setActive] = useState(items[0]?.id);
+
+  useEffect(() => {
+    const cards = items
+      .map((p) => document.getElementById(`project-${p.id}`))
+      .filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.dataset.project);
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    cards.forEach((c) => observer.observe(c));
+    return () => observer.disconnect();
+  }, [items]);
+
+  if (items.length < 2) return null;
+
+  return (
+    <div className="sticky top-[74px] sm:top-[78px] z-[15] mt-8 flex justify-center">
+      <nav
+        aria-label="Jump to project"
+        className="max-w-full overflow-x-auto rounded-2xl bg-night/80 p-1.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]
+        ring-1 ring-white/10 backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul className="flex gap-1">
+          {items.map((p) => {
+            const on = active === p.id;
+            return (
+              <li key={p.id}>
+                <a
+                  href={`#project-${p.id}`}
+                  aria-current={on ? 'true' : undefined}
+                  className={`relative flex items-center gap-2 rounded-xl px-2 py-1.5 sm:pr-4 transition-colors ${
+                    on ? 'text-white' : 'text-taupe hover:text-timberWolf'
+                  }`}>
+                  {on && (
+                    <motion.span
+                      layoutId="project-switcher"
+                      className="absolute inset-0 rounded-xl bg-white/10 ring-1"
+                      style={{ '--tw-ring-color': `${p.accent[0]}aa` }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  {p.icon && (
+                    <img
+                      src={p.icon}
+                      alt=""
+                      className={`relative h-8 w-8 rounded-[9px] transition ${
+                        on ? 'scale-105' : 'opacity-70 grayscale-[40%]'
+                      }`}
+                    />
+                  )}
+                  <span className="relative hidden sm:inline whitespace-nowrap font-poppins text-[13px] font-medium">
+                    {p.name}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </div>
+  );
+};
+
 const Projects = () => {
   const [filter, setFilter] = useState('all');
   const visible = projects.filter(
@@ -298,10 +388,7 @@ const Projects = () => {
 
   return (
     <div className="-mt-[6rem]">
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Case Studies</p>
-        <h2 className={styles.sectionHeadTextLight}>Projects.</h2>
-      </motion.div>
+      <SectionHeader light sub="Case Studies" title="Projects." />
 
       <motion.p
         variants={fadeIn('', '', 0.1, 1)}
@@ -319,7 +406,7 @@ const Projects = () => {
             onClick={() => setFilter(f.id)}
             className={`rounded-[10px] px-4 py-2 font-poppins text-[14px] font-medium transition ${
               filter === f.id
-                ? 'bg-timberWolf text-eerieBlack'
+                ? 'bg-accent-gradient text-eerieBlack'
                 : 'text-taupe hover:text-timberWolf'
             }`}>
             {f.label}
@@ -327,7 +414,9 @@ const Projects = () => {
         ))}
       </div>
 
-      <div className="mt-10 flex flex-col gap-10">
+      <ProjectSwitcher items={visible} />
+
+      <div className="mt-8 flex flex-col gap-10">
         {visible.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} />
         ))}
@@ -345,9 +434,10 @@ const Projects = () => {
             {earlierApps.map((app) => (
               <div
                 key={app.name}
-                className="rounded-[20px] bg-jet ring-1 ring-white/10 p-6 transition hover:-translate-y-1 hover:ring-white/25">
-                <div className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-white/10">
-                  <span className="font-beckman text-[24px] font-bold text-timberWolf">
+                onMouseMove={spotlightMove}
+                className="spotlight group rounded-[20px] bg-jet ring-1 ring-white/10 p-6 transition hover:-translate-y-1 hover:ring-accent/40">
+                <div className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-white/10 transition group-hover:bg-accent-gradient">
+                  <span className="font-beckman text-[24px] font-bold text-timberWolf transition group-hover:text-eerieBlack">
                     {app.name.charAt(0)}
                   </span>
                 </div>

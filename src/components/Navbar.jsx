@@ -4,6 +4,7 @@ import { TbDownload } from 'react-icons/tb';
 import { styles } from '../styles';
 import { navLinks, personal } from '../constants';
 import { close, menu, avatar } from '../assets';
+import { ScrollProgress } from './fx';
 
 const Navbar = () => {
   const [active, setActive] = useState('');
@@ -37,6 +38,7 @@ const Navbar = () => {
     <nav
       className={`${styles.paddingX} w-full flex items-center py-3 fixed
       top-0 z-20 bg-flashWhite/95 backdrop-blur-md border-b border-black/5`}>
+      <ScrollProgress className="absolute bottom-[-1px] left-0 right-0" />
       <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
         <Link
           to="/"
@@ -51,7 +53,7 @@ const Navbar = () => {
             width={44}
             height={44}
             className="sm:w-[44px] sm:h-[44px] w-[40px] h-[40px] rounded-full object-cover
-            ring-2 ring-eerieBlack/80 ring-offset-2 ring-offset-flashWhite"
+            ring-2 ring-accentDark/80 ring-offset-2 ring-offset-flashWhite"
           />
           <div className="leading-none">
             <p className="font-mova text-[22px] sm:text-[24px] text-eerieBlack uppercase tracking-[2px] whitespace-nowrap">
@@ -68,8 +70,8 @@ const Navbar = () => {
             <li
               key={nav.id}
               className={`${
-                active === nav.title ? 'text-dim' : 'text-eerieBlack'
-              } hover:text-taupe text-[17px] xl:text-[19px] font-medium font-mova
+                active === nav.title ? 'text-accentDark' : 'text-eerieBlack'
+              } hover:text-accentDark transition-colors text-[17px] xl:text-[19px] font-medium font-mova
                 uppercase tracking-[3px] cursor-pointer nav-links`}
               onClick={() => setActive(nav.title)}>
               <a href={`#${nav.id}`}>{nav.title}</a>
@@ -80,7 +82,7 @@ const Navbar = () => {
               href={personal.resume}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-[10px] bg-eerieBlack px-4 py-2.5
+              className="btn-shine inline-flex items-center gap-2 rounded-[10px] bg-eerieBlack px-4 py-2.5
               font-beckman text-[15px] font-bold tracking-[1px] text-timberWolf
               transition hover:bg-battleGray hover:text-eerieBlack">
               RESUME <TbDownload className="h-4 w-4" />
@@ -107,7 +109,7 @@ const Navbar = () => {
                   <li
                     key={nav.id}
                     className={`${
-                      active === nav.title ? 'text-dim' : 'text-eerieBlack'
+                      active === nav.title ? 'text-gradient-dark' : 'text-eerieBlack'
                     } xs:text-[64px] text-[48px] leading-[1.1] font-bold font-arenq
                       uppercase tracking-[1px] cursor-pointer`}
                     onClick={() => {

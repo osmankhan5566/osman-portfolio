@@ -98,4 +98,37 @@ const HeroPhones = () => {
   );
 };
 
+/*
+ * Phones & tablets: the same three apps as a swipeable row
+ * (featured app first), so small screens get the visual too.
+ */
+export const HeroPhonesMobile = () => {
+  const [left, center, right] = heroApps;
+  const apps = [center, left, right];
+
+  return (
+    <div>
+      <div
+        className="-mx-6 sm:-mx-16 overflow-x-auto snap-x snap-mandatory
+        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex w-max gap-5 px-6 sm:px-16 pb-2">
+          {apps.map((app, i) => (
+            <div key={app.name} className="snap-center shrink-0">
+              <CyclingPhone
+                app={app}
+                delay={i * 1200}
+                className="h-[400px] w-[194px] sm:h-[460px] sm:w-[222px]"
+              />
+              <AppLabel app={app} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className="mt-3 font-poppins text-[12px] text-taupe sm:hidden">
+        Swipe to see more apps →
+      </p>
+    </div>
+  );
+};
+
 export default HeroPhones;

@@ -5,6 +5,7 @@ import worldmap from './backgrounds/world-map.png';
 
 import logo from './logo/logo.svg';
 import avatar from './personal/avatar.webp';
+import portrait from './personal/portrait.webp';
 
 import github from './icons/github.png';
 import close from './icons/close.png';
@@ -38,6 +39,7 @@ export {
   worldmap,
   logo,
   avatar,
+  portrait,
   github,
   close,
   download,

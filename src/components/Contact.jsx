@@ -9,12 +9,14 @@ import {
   TbBrandGithub,
   TbMapPin,
   TbDownload,
+  TbSend,
+  TbArrowUpRight,
 } from 'react-icons/tb';
 import { styles } from '../styles';
 import { SectionWrapper } from '../hoc';
-import { slideIn } from '../utils/motion';
-import { send, sendHover } from '../assets';
+import { fadeIn, slideIn } from '../utils/motion';
 import { personal } from '../constants';
+import { Magnetic, RevealHeading, spotlightMove } from './fx';
 
 /*
  * Optional EmailJS setup — create a .env file with:
@@ -77,7 +79,6 @@ const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);
-  const [hover, setHover] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -132,15 +133,75 @@ const Contact = () => {
   };
 
   return (
-    <div className="-mt-[8rem] xl:flex-row flex-col flex gap-8 overflow-hidden">
+    <div className="-mt-[8rem]">
+      {/* big call to action */}
+      <motion.div
+        variants={fadeIn('up', 'spring', 0.1, 0.9)}
+        onMouseMove={spotlightMove}
+        className="spotlight relative overflow-hidden rounded-[28px] bg-jet ring-1 ring-white/10 px-6 py-12 sm:px-12 sm:py-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-28 -right-24 h-80 w-80 rounded-full bg-accent/30 blur-[100px] animate-glow-pulse"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-accent2/20 blur-[100px] animate-glow-pulse"
+        />
+        <div className="relative">
+          <span
+            className="inline-flex items-center gap-2 rounded-full bg-emerald-400/10 px-4 py-1.5
+            font-poppins text-[13px] font-medium text-emerald-300 ring-1 ring-emerald-400/30">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+            </span>
+            Available for work
+          </span>
+          <p className={`${styles.sectionSubTextLight} mt-8`}>Get in touch</p>
+          <RevealHeading
+            text="Let's build your next app."
+            gradientWords={['next', 'app.']}
+            className="mt-3 max-w-[900px] font-poppins font-black text-timberWolf text-[38px] xs:text-[44px] sm:text-[60px] lg:text-[76px] leading-[1.05] tracking-[-1px]"
+          />
+          <p className="mt-6 max-w-[600px] font-poppins text-[16px] sm:text-[18px] leading-[28px] text-taupe">
+            Have a mobile app to build, an AI feature to ship or a team that
+            needs a senior React Native &amp; Flutter engineer? Let&apos;s
+            talk.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Magnetic>
+              <a
+                href={`mailto:${personal.email}`}
+                className="btn-shine inline-flex items-center gap-2 rounded-[12px] bg-accent-gradient px-6 py-3.5
+                font-beckman text-[16px] font-bold tracking-[1px] text-eerieBlack
+                shadow-[0_10px_30px_-10px_rgba(16,185,129,0.7)] transition hover:brightness-110">
+                <TbMail className="h-5 w-5" /> EMAIL ME
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={personal.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-shine inline-flex items-center gap-2 rounded-[12px] border-2 border-white/20 px-6 py-3
+                font-beckman text-[16px] font-bold tracking-[1px] text-timberWolf transition hover:border-white/50 hover:bg-white/5">
+                <TbBrandWhatsapp className="h-5 w-5" /> WHATSAPP
+                <TbArrowUpRight className="h-4 w-4 opacity-60" />
+              </a>
+            </Magnetic>
+          </div>
+        </div>
+      </motion.div>
+
+      <div className="mt-8 xl:flex-row flex-col flex gap-8 overflow-hidden">
       <motion.div
         variants={slideIn('left', 'tween', 0.2, 1)}
-        className="flex-1 bg-jet p-8 rounded-2xl">
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadTextLight}>Contact.</h3>
-        <p className="mt-3 font-poppins text-[15px] leading-[25px] text-taupe max-w-[520px]">
-          Have a mobile app to build, an AI feature to ship or a team that needs
-          a senior React Native engineer? Send me a message.
+        className="flex-1 bg-jet p-8 rounded-2xl ring-1 ring-white/10">
+        <h3 className="font-beckman text-[28px] sm:text-[32px] font-bold tracking-[1px] text-timberWolf">
+          Send a message
+        </h3>
+        <p className="mt-2 font-poppins text-[15px] leading-[25px] text-taupe max-w-[520px]">
+          Tell me about your project or role and I&apos;ll get back to you.
         </p>
 
         <form
@@ -183,25 +244,17 @@ const Contact = () => {
           </label>
 
           <div className="flex flex-wrap items-center gap-4">
-            <button
-              type="submit"
-              disabled={loading}
-              className="live-demo flex justify-center sm:gap-4
-              gap-3 sm:text-[20px] text-[16px] text-timberWolf
-              font-bold font-beckman items-center py-5
-              whitespace-nowrap sm:w-[150px] sm:h-[50px]
-              w-[120px] h-[45px] rounded-[10px] bg-night
-              hover:bg-battleGray hover:text-eerieBlack
-              transition duration-[0.2s] ease-in-out disabled:opacity-60"
-              onMouseOver={() => setHover(true)}
-              onMouseOut={() => setHover(false)}>
-              {loading ? 'Sending' : 'Send'}
-              <img
-                src={hover ? sendHover : send}
-                alt=""
-                className="sm:w-[26px] sm:h-[26px] w-[23px] h-[23px] object-contain"
-              />
-            </button>
+            <Magnetic>
+              <button
+                type="submit"
+                disabled={loading}
+                className="btn-shine inline-flex items-center justify-center gap-3 rounded-[10px] bg-accent-gradient
+                px-7 py-3.5 font-beckman text-[17px] sm:text-[19px] font-bold tracking-[1px] text-eerieBlack
+                shadow-[0_10px_30px_-10px_rgba(16,185,129,0.7)] transition hover:brightness-110 disabled:opacity-60">
+                {loading ? 'SENDING' : 'SEND'}
+                <TbSend className="h-5 w-5" />
+              </button>
+            </Magnetic>
             {status && (
               <p
                 className={`text-[14px] ${
@@ -216,7 +269,7 @@ const Contact = () => {
 
       <motion.div
         variants={slideIn('right', 'tween', 0.2, 1)}
-        className="xl:w-[420px] bg-jet p-8 rounded-2xl flex flex-col">
+        className="xl:w-[420px] bg-jet p-8 rounded-2xl flex flex-col ring-1 ring-white/10">
         <h4 className="font-beckman text-[26px] font-bold tracking-[1px] text-timberWolf">
           Let&apos;s work together
         </h4>
@@ -229,7 +282,7 @@ const Contact = () => {
           {contactItems.map(({ icon: Icon, label, value, href }) => {
             const inner = (
               <>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-timberWolf">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-accent">
                   <Icon className="h-5 w-5" />
                 </span>
                 <span className="min-w-0">
@@ -266,12 +319,13 @@ const Contact = () => {
           rel="noreferrer"
           className="mt-auto pt-8">
           <span
-            className="flex items-center justify-center gap-2 rounded-[10px] bg-timberWolf px-5 py-3.5
+            className="btn-shine flex items-center justify-center gap-2 rounded-[10px] bg-timberWolf px-5 py-3.5
             font-beckman text-[17px] font-bold tracking-[1px] text-eerieBlack transition hover:bg-white">
             DOWNLOAD RESUME <TbDownload className="h-5 w-5" />
           </span>
         </a>
       </motion.div>
+      </div>
     </div>
   );
 };

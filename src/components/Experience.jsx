@@ -1,23 +1,32 @@
+import { useRef } from 'react';
 import {
   VerticalTimeline,
   VerticalTimelineElement,
 } from 'react-vertical-timeline-component';
-import { motion } from 'framer-motion';
-import { TbBriefcase, TbSchool, TbCode, TbMapPin } from 'react-icons/tb';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import {
+  TbBriefcase,
+  TbSchool,
+  TbCode,
+  TbMapPin,
+  TbFileText,
+  TbDownload,
+} from 'react-icons/tb';
 import 'react-vertical-timeline-component/style.min.css';
-import { styles } from '../styles';
 import { experiences, personal } from '../constants';
 import { SectionWrapper } from '../hoc';
-import { download, downloadHover, resume } from '../assets';
-import { textVariant } from '../utils/motion';
+import { Magnetic, SectionHeader } from './fx';
 
 const contentStyle = {
-  background: '#eaeaec',
-  color: '#292929',
-  boxShadow:
-    'rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px',
+  background: 'rgba(255, 255, 255, 0.04)',
+  color: '#d4d4d8',
+  boxShadow: '0 30px 60px -30px rgba(0, 0, 0, 0.8)',
+  border: '1px solid rgba(255, 255, 255, 0.1)',
   borderRadius: '18px',
+  backdropFilter: 'blur(6px)',
 };
+const arrowStyle = { borderRight: '7px solid rgba(255, 255, 255, 0.12)' };
+const iconStyle = { background: '#141414', color: '#10b981' };
 
 const kindIcon = (experience) => {
   if (experience.kind === 'education') return TbSchool;
@@ -30,24 +39,24 @@ const ExperienceCard = ({ experience }) => {
   return (
     <VerticalTimelineElement
       contentStyle={contentStyle}
-      contentArrowStyle={{ borderRight: '7px solid  #232631' }}
+      contentArrowStyle={arrowStyle}
       date={
-        <h3 className="text-battleGray text-[18px] font-bold font-beckman">
+        <h3 className="text-taupe text-[18px] font-bold font-beckman">
           {experience.date}
         </h3>
       }
-      iconStyle={{ background: '#333333', color: '#e6e6e9' }}
+      iconStyle={iconStyle}
       icon={<Icon />}>
-      <h3 className="text-jetLight text-[22px] sm:text-[24px] font-bold font-beckman tracking-[2px]">
+      <h3 className="text-timberWolf text-[22px] sm:text-[24px] font-bold font-beckman tracking-[2px]">
         {experience.title}
       </h3>
       <p
-        className="text-taupe text-[20px] font-semibold font-overcameBold tracking-[1px]"
+        className="text-gradient text-[20px] font-semibold font-overcameBold tracking-[1px]"
         style={{ margin: 0 }}>
         {experience.company_name}
       </p>
       <p
-        className="flex items-center gap-1 font-poppins text-[13px] text-dim"
+        className="flex items-center gap-1 font-poppins text-[13px] text-taupe"
         style={{ margin: '4px 0 0' }}>
         <TbMapPin className="h-3.5 w-3.5" /> {experience.location}
       </p>
@@ -56,7 +65,7 @@ const ExperienceCard = ({ experience }) => {
         {experience.points.map((point) => (
           <li
             key={point}
-            className="text-jetLight text-[14px] pl-1 tracking-wide font-poppins leading-[22px]">
+            className="text-silver text-[14px] pl-1 tracking-wide font-poppins leading-[22px] marker:text-accent">
             {point}
           </li>
         ))}
@@ -67,7 +76,7 @@ const ExperienceCard = ({ experience }) => {
           {experience.chips.map((chip) => (
             <span
               key={chip}
-              className="rounded-full bg-jetLight px-3 py-1 font-poppins text-[12px] text-timberWolf">
+              className="rounded-full bg-white/[0.07] px-3 py-1 font-poppins text-[12px] text-timberWolf ring-1 ring-white/10">
               {chip}
             </span>
           ))}
@@ -78,19 +87,30 @@ const ExperienceCard = ({ experience }) => {
 };
 
 const Experience = () => {
+  // The accent line fills in as the timeline scrolls through the viewport.
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 60%'],
+  });
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 24,
+    restDelta: 0.001,
+  });
+
   return (
     <>
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} sm:pl-16 pl-[2rem]`}>
-          What I&apos;ve done so far
-        </p>
-        <h2 className={`${styles.sectionHeadText} sm:pl-16 pl-[2rem]`}>
-          Experience.
-        </h2>
-      </motion.div>
+      <SectionHeader
+        light
+        sub="What I've done so far"
+        title="Experience."
+        className="sm:pl-16 pl-[2rem]"
+      />
 
-      <div className="mt-20 flex flex-col">
+      <div ref={timelineRef} className="mt-20 flex flex-col">
         <VerticalTimeline className="vertical-timeline-custom-line">
+          <motion.div aria-hidden className="timeline-fill" style={{ scaleY }} />
           {experiences.map((experience) => (
             <ExperienceCard
               key={`${experience.title}-${experience.company_name}`}
@@ -104,47 +124,21 @@ const Experience = () => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            contentArrowStyle={{ borderRight: '7px solid  #232631' }}
-            iconStyle={{ background: '#333333' }}
-            icon={
-              <div className="flex justify-center items-center w-full h-full">
-                <img
-                  src={resume}
-                  alt="resume"
-                  className="w-[45%] h-[45%] object-contain"
-                />
-              </div>
-            }>
-            <a
-              href={personal.resume}
-              target="_blank"
-              rel="noreferrer"
-              className="live-demo flex justify-between
-              sm:text-[18px] text-[14px] text-timberWolf
-              font-bold font-beckman items-center py-5 pl-3 pr-3
-              whitespace-nowrap gap-1 sm:w-[148px] sm:h-[58px]
-              w-[125px] h-[46px] rounded-[10px] bg-jetLight
-              hover:bg-battleGray
-              hover:text-eerieBlack transition duration-[0.2s]
-              ease-in-out"
-              onMouseOver={() => {
-                document
-                  .querySelector('.download-btn')
-                  .setAttribute('src', downloadHover);
-              }}
-              onMouseOut={() => {
-                document
-                  .querySelector('.download-btn')
-                  .setAttribute('src', download);
-              }}>
-              MY RESUME
-              <img
-                src={download}
-                alt="download"
-                className="download-btn sm:w-[26px] sm:h-[26px]
-                w-[23px] h-[23px] object-contain"
-              />
-            </a>
+            contentArrowStyle={arrowStyle}
+            iconStyle={iconStyle}
+            icon={<TbFileText />}>
+            <Magnetic>
+              <a
+                href={personal.resume}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-shine inline-flex items-center gap-2 rounded-[10px] bg-accent-gradient
+                px-5 py-3 font-beckman text-[16px] sm:text-[18px] font-bold tracking-[1px] text-eerieBlack
+                shadow-[0_10px_30px_-10px_rgba(16,185,129,0.7)] transition hover:brightness-110">
+                MY RESUME
+                <TbDownload className="h-5 w-5" />
+              </a>
+            </Magnetic>
           </VerticalTimelineElement>
         </VerticalTimeline>
       </div>

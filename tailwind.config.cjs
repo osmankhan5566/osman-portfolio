@@ -27,6 +27,11 @@ export default {
         richBlack: '#2e2e2e',
         eerieBlack: '#1f1f1f',
         onyx: '#5b5b5b',
+        // Signature accent (emerald → cyan). Use the -dark shades on light backgrounds.
+        accent: '#10b981',
+        accent2: '#06b6d4',
+        accentDark: '#059669',
+        accent2Dark: '#0891b2',
       },
       boxShadow: {
         card: '0px 35px 120px -15px #1f1f1f',
@@ -39,10 +44,20 @@ export default {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-12px)' },
         },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        'glow-pulse': {
+          '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+          '50%': { opacity: '0.85', transform: 'scale(1.06)' },
+        },
       },
       animation: {
         float: 'float 6s ease-in-out infinite',
         'spin-slow': 'spin 2.5s linear infinite',
+        marquee: 'marquee var(--marquee-duration, 40s) linear infinite',
+        'glow-pulse': 'glow-pulse 6s ease-in-out infinite',
       },
       screens: {
         xs: '450px',
