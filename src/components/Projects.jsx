@@ -136,7 +136,10 @@ const ProjectCard = ({ project, index }) => {
               <div
                 key={m.label}
                 className="rounded-2xl bg-white/[0.04] ring-1 ring-white/10 px-3 py-4">
-                <p className="font-beckman text-[19px] sm:text-[28px] font-bold leading-none whitespace-nowrap text-timberWolf">
+                <p
+                  className={`font-beckman ${
+                    m.value.length > 6 ? 'text-[15px]' : 'text-[19px]'
+                  } sm:text-[28px] font-bold leading-none whitespace-nowrap text-timberWolf`}>
                   {m.value}
                 </p>
                 <p className="mt-1.5 font-poppins text-[11px] sm:text-[12px] leading-[16px] text-taupe">

@@ -102,7 +102,7 @@ export const navLinks = [
 export const stats = [
   { value: '4+', label: 'Years building React Native apps' },
   { value: '9+', label: 'iOS & Android apps built' },
-  { value: '100k', label: 'Lines of TypeScript in one app' },
+  { value: '5', label: 'AI-powered apps built' },
   { value: '15+', label: 'Feature modules in a single product' },
 ];
 
@@ -330,7 +330,7 @@ export const projects = [
     description:
       'A social network for real estate — feed, posts, explore, profiles, follows, saved items, notifications, insights and property listings — built from scratch in React Native, Expo and TypeScript.',
     metrics: [
-      { value: '~100k', label: 'lines of TypeScript' },
+      { value: 'IAP', label: 'App Store & Play subscriptions' },
       { value: 'EN / AR', label: 'full RTL support' },
       { value: '4', label: 'media types AI-moderated' },
     ],
@@ -458,7 +458,7 @@ export const projects = [
       'A production health app covering AI chat, food & barcode scanning, lab reports, skin analysis, sleep, hydration, fasting, medication, women’s health, fitness and a creator community.',
     metrics: [
       { value: '15+', label: 'feature modules' },
-      { value: '~850', label: 'source files' },
+      { value: '3', label: 'health data integrations' },
       { value: '4', label: 'languages' },
     ],
     highlights: [
@@ -517,9 +517,9 @@ export const projects = [
     description:
       'A full-stack mobile app that connects to Gmail through Google OAuth and uses Gemini to summarize emails, draft and improve replies, extract action items and chat about the inbox.',
     metrics: [
-      { value: '~13k', label: 'lines of TypeScript' },
+      { value: '5', label: 'AI writing tones' },
       { value: 'Pub/Sub', label: 'real-time automation' },
-      { value: 'Free / Pro', label: 'plans with AI quotas' },
+      { value: '2 plans', label: 'Free & Pro, with AI quotas' },
     ],
     highlights: [
       'Real-time automation pipeline on Google Cloud Pub/Sub webhooks that checks incoming mail against user rules, then creates Gmail draft replies, adds Google Calendar events and sends priority alerts — it drafts only and never sends on its own.',
